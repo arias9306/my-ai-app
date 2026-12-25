@@ -1,0 +1,15 @@
+main {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+main.dark {
+  background: #16181d;
+  color: #f2f2f2;
+}
+copilot-chat {
+  flex: 1;
+  min-height: 0;
+}
