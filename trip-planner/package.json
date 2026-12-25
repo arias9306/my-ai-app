@@ -19,7 +19,9 @@
     "@angular/platform-browser": "^22.3.0",
     "@angular/router": "^22.3.0",
     "@copilotkit/angular": "2.0.0-rc.83",
-    "rxjs": "~7.8.0",
+    "@standard_ui/a2ui": "0.6.0",
+    "@standard_ui/ag-ui": "0.6.0",
+    "rxjs": "7.8.1",
     "tslib": "^2.3.0",
     "zod": "^4.6.7"
   },
