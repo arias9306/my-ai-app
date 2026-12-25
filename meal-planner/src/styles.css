@@ -1,1 +1,11 @@
 /* You can add global styles to this file, and also import other style files */
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+}
+button,
+input,
+select {
+  font: inherit;
+  padding: 0.25rem 0.5rem;
+}
