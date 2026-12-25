@@ -1,8 +1,11 @@
-<main>
-  <nav>
-    <a routerLink="/">Week</a>
-    <a routerLink="/recipes">Recipes</a>
-    <a routerLink="/fridge">Fridge</a>
-  </nav>
-  <router-outlet />
-</main>
+<div class="layout">
+  <main>
+    <nav>
+      <a routerLink="/">Week</a>
+      <a routerLink="/recipes">Recipes</a>
+      <a routerLink="/fridge">Fridge</a>
+    </nav>
+    <router-outlet />
+  </main>
+  <copilot-chat agentId="mealPlanner" />
+</div>

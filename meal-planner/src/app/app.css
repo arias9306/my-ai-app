@@ -1,10 +1,18 @@
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 26rem;
+  height: 100dvh;
+}
 main {
-  max-width: 44rem;
-  margin: 0 auto;
   padding: 1.5rem;
+  overflow: auto;
 }
 nav {
   display: flex;
   gap: 1rem;
   margin-bottom: 1.5rem;
+}
+copilot-chat {
+  min-height: 0;
+  border-left: 1px solid #ddd;
 }

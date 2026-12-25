@@ -104,4 +104,14 @@ export class MealStore {
       .flatMap(([, meal]) => this.findRecipe(meal.recipeId)?.ingredients ?? []);
     return subtract(needed, this._fridge());
   }
+
+  recipeOn(date: string): Recipe | undefined {
+    return this.findRecipe(this._plan()[date]?.recipeId);
+  }
+
+  /** The shopping list as it would be with these extra meals. Changes nothing. */
+  previewShoppingList(meals: { date: string; recipeId: string }[]): Ingredient[] {
+    const extra = meals.map(({ date, recipeId }) => [date, { recipeId, cooked: false }]);
+    return this.shoppingListFor({ ...this._plan(), ...Object.fromEntries(extra) });
+  }
 }
