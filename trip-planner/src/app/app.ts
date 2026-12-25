@@ -1,12 +1,22 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { TripForm } from './trip/trip-form';
+import { Itinerary } from './trip/itineraty';
+import { StopForm } from './trip/stop-form';
+import { CopilotChat } from '@copilotkit/angular';
+import { registerTripTools } from './ai/trip-tools';
+import { registerSuggestStops } from './ai/suggest-stops';
+import { registerRearrangeDays } from './ai/rearrange-days';
 
 @Component({
-  imports: [RouterOutlet],
   selector: 'app-root',
-  styleUrl: './app.css',
+  imports: [TripForm, Itinerary, StopForm, CopilotChat],
   templateUrl: './app.html',
+  styleUrl: './app.css',
 })
 export class App {
-  protected readonly title = signal('trip-planner');
+  constructor() {
+    registerTripTools();
+    registerSuggestStops();
+    registerRearrangeDays();
+  }
 }
