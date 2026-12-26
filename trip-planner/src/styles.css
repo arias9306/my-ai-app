@@ -1,5 +1,112 @@
-/* You can add global styles to this file, and also import other style files */
+/* These are the token names CopilotKit uses, so one palette styles the app and the chat. */
+:root {
+  color-scheme: light;
+  --background: light-dark(oklch(0.975 0.006 210), oklch(0.19 0.018 225));
+  --foreground: light-dark(oklch(0.24 0.025 225), oklch(0.95 0.008 210));
+  --card: light-dark(oklch(1 0 0), oklch(0.235 0.02 225));
+  --muted: light-dark(oklch(0.955 0.009 210), oklch(0.285 0.022 225));
+  --muted-foreground: light-dark(oklch(0.5 0.025 220), oklch(0.74 0.02 215));
+  --border: light-dark(oklch(0.905 0.012 215), oklch(0.33 0.022 225));
+  --input: light-dark(oklch(0.84 0.018 215), oklch(0.41 0.025 225));
+  --primary: light-dark(oklch(0.49 0.09 205), oklch(0.8 0.11 195));
+  --primary-foreground: light-dark(oklch(1 0 0), oklch(0.2 0.03 220));
+  --ring: var(--primary);
+  --destructive: light-dark(oklch(0.53 0.2 27), oklch(0.74 0.15 25));
+}
+:root.dark {
+  color-scheme: dark;
+}
+[data-copilotkit] {
+  --background: inherit;
+  --foreground: inherit;
+  --card: inherit;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --muted: inherit;
+  --muted-foreground: inherit;
+  --secondary: var(--muted);
+  --secondary-foreground: var(--foreground);
+  --accent: var(--muted);
+  --accent-foreground: var(--foreground);
+  --border: inherit;
+  --input: inherit;
+  --primary: inherit;
+  --primary-foreground: inherit;
+  --ring: inherit;
+  --destructive: inherit;
+}
+
+/* CopilotKit gives these two fixed colors instead of tokens, one of them inline. */
+.dark .cpk-chat-input-pill {
+  background-color: var(--card);
+}
+copilot-generative-ui-chat-card {
+  border-color: var(--border) !important;
+}
+
 body {
   margin: 0;
   font-family: system-ui, sans-serif;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.card {
+  display: block;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--card);
+}
+
+.btn,
+.control {
+  box-sizing: border-box;
+  min-height: 2.5rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--input);
+  border-radius: 0.625rem;
+  background: var(--card);
+  color: inherit;
+  font: inherit;
+  font-size: 0.9rem;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+.control {
+  width: 100%;
+  min-width: 0;
+}
+.control:hover {
+  border-color: var(--muted-foreground);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn:hover:enabled {
+  background: var(--muted);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn-primary {
+  border-color: transparent;
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.btn-primary:hover:enabled {
+  background: color-mix(in oklab, var(--primary) 88%, var(--foreground));
+}
+.btn:focus-visible,
+.control:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
 }

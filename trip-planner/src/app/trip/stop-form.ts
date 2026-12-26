@@ -8,29 +8,53 @@ import { TripStore } from './trip-store';
   imports: [ReactiveFormsModule],
   template: `
     <form [formGroup]="form" (ngSubmit)="save()">
-      <input formControlName="title" placeholder="Where to?" aria-label="Stop" />
-      <select formControlName="day" aria-label="Day">
-        @for (day of store.days(); track day.day) {
-          <option [ngValue]="day.day">Day {{ day.day }}</option>
-        }
-      </select>
-      <select formControlName="part" aria-label="Part of the day">
-        @for (part of parts; track part) {
-          <option [value]="part">{{ part }}</option>
-        }
-      </select>
-      <input formControlName="cost" type="number" min="0" step="0.01" aria-label="Cost" />
-      <button type="submit">Add stop</button>
+      <label class="title"
+        >Stop
+        <input class="control" formControlName="title" placeholder="Where to?" />
+      </label>
+      <label
+        >Day
+        <select class="control" formControlName="day">
+          @for (day of store.days(); track day.day) {
+            <option [ngValue]="day.day">Day {{ day.day }}</option>
+          }
+        </select>
+      </label>
+      <label
+        >Part of the day
+        <select class="control" formControlName="part">
+          @for (part of parts; track part) {
+            <option [value]="part">{{ part }}</option>
+          }
+        </select>
+      </label>
+      <label
+        >Cost
+        <input class="control" formControlName="cost" type="number" min="0" step="0.01" />
+      </label>
+      <button type="submit" class="btn btn-primary">Add stop</button>
     </form>
   `,
   styles: `
     form {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      align-items: end;
+      gap: 0.75rem;
     }
-    input[type='number'] {
-      width: 5rem;
+    label {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      flex: 1 1 7rem;
+      gap: 0.35rem;
+      font-size: 0.8rem;
+      color: var(--muted-foreground);
+    }
+    .title {
+      flex: 3 1 14rem;
+    }
+    .control {
+      color: var(--foreground);
     }
   `,
 })

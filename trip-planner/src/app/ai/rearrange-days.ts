@@ -25,7 +25,7 @@ type RearrangeArgs = z.infer<typeof rearrangeSchema>;
 @Component({
   selector: 'app-rearrange-days',
   template: `
-    <article>
+    <article class="card">
       @switch (toolCall().status) {
         @case ('in-progress') {
           <p>Working out a new order…</p>
@@ -36,7 +36,7 @@ type RearrangeArgs = z.infer<typeof rearrangeSchema>;
         @case ('executing') {
           @if (problem(); as text) {
             <p>This new order does not fit the trip.</p>
-            <button type="button" (click)="toolCall().respond({ error: text })">
+            <button type="button" class="btn" (click)="toolCall().respond({ error: text })">
               Ask for a new one
             </button>
           } @else {
@@ -50,8 +50,8 @@ type RearrangeArgs = z.infer<typeof rearrangeSchema>;
                 </li>
               }
             </ul>
-            <button type="button" (click)="answer(true)">Apply</button>
-            <button type="button" (click)="answer(false)">Keep my order</button>
+            <button type="button" class="btn btn-primary" (click)="answer(true)">Apply</button>
+            <button type="button" class="btn" (click)="answer(false)">Keep my order</button>
           }
         }
       }
@@ -59,19 +59,17 @@ type RearrangeArgs = z.infer<typeof rearrangeSchema>;
   `,
   styles: `
     article {
-      border: 1px solid #2f6fed;
-      border-radius: 12px;
-      padding: 1rem;
       margin: 0.5rem 0;
+      border-color: var(--primary);
     }
     ul {
       padding-left: 1.25rem;
     }
+    li {
+      margin-bottom: 0.5rem;
+    }
     button {
       margin-right: 0.5rem;
-      padding: 0.25rem 0.75rem;
-      border: 1px solid #8888;
-      border-radius: 6px;
     }
   `,
 })

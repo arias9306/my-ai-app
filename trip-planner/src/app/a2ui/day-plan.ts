@@ -24,13 +24,14 @@ import { TripStore } from '../trip/trip-store';
     :host {
       display: block;
       flex: 1;
-      border: 1px solid #8888;
-      border-radius: 8px;
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      background: var(--muted);
       padding: 0.75rem;
     }
     small {
       display: block;
-      opacity: 0.7;
+      color: var(--muted-foreground);
     }
     ul {
       margin: 0.5rem 0 0;

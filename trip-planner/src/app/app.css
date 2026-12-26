@@ -1,16 +1,51 @@
 .layout {
   display: grid;
-  grid-template-columns: 1fr 26rem;
+  grid-template-columns: minmax(0, 1fr) 26rem;
   height: 100dvh;
 }
 main {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
-  gap: 1.5rem;
-  padding: 1.5rem;
+  gap: 1.25rem;
+  padding: 2rem max(1.5rem, calc((100% - 60rem) / 2));
   overflow: auto;
 }
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  letter-spacing: -0.03em;
+}
+svg {
+  width: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 copilot-chat {
+  min-width: 0;
   min-height: 0;
-  border-left: 1px solid #ddd;
+  border-left: 1px solid var(--border);
+}
+
+@media (max-width: 60rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) 45dvh;
+  }
+  main {
+    padding: 1.25rem 1rem;
+  }
+  copilot-chat {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
 }

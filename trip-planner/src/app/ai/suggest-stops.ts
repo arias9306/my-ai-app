@@ -28,7 +28,7 @@ type SuggestStopsArgs = z.infer<typeof suggestStopsSchema>;
   selector: 'app-suggest-stops',
   imports: [CurrencyPipe],
   template: `
-    <article>
+    <article class="card">
       @switch (toolCall().status) {
         @case ('in-progress') {
           <p>Choosing stops…</p>
@@ -39,7 +39,7 @@ type SuggestStopsArgs = z.infer<typeof suggestStopsSchema>;
         @case ('executing') {
           @if (problem(); as text) {
             <p>These suggestions do not fit the trip.</p>
-            <button type="button" (click)="toolCall().respond({ error: text })">
+            <button type="button" class="btn" (click)="toolCall().respond({ error: text })">
               Ask for new ones
             </button>
           } @else {
@@ -55,7 +55,9 @@ type SuggestStopsArgs = z.infer<typeof suggestStopsSchema>;
               </label>
             }
             <p>{{ cost() | currency: 'EUR' }} of {{ store.remaining() | currency: 'EUR' }} left</p>
-            <button type="button" (click)="answer()">Add {{ chosen().length }} stops</button>
+            <button type="button" class="btn btn-primary" (click)="answer()">
+              Add {{ chosen().length }} stops
+            </button>
           }
         }
       }
@@ -63,19 +65,20 @@ type SuggestStopsArgs = z.infer<typeof suggestStopsSchema>;
   `,
   styles: `
     article {
-      border: 1px solid #8888;
-      border-radius: 12px;
-      padding: 1rem;
       margin: 0.5rem 0;
     }
     label {
-      display: block;
-      padding: 0.25rem 0;
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+      padding: 0.35rem 0;
     }
-    button {
-      padding: 0.25rem 0.75rem;
-      border: 1px solid #8888;
-      border-radius: 6px;
+    input {
+      accent-color: var(--primary);
+    }
+    p {
+      margin: 0.5rem 0;
+      color: var(--muted-foreground);
     }
   `,
 })

@@ -8,16 +8,20 @@ import { TripStore } from './trip-store';
   imports: [CurrencyPipe, DatePipe],
   template: `
     @for (day of store.days(); track day.day) {
-      <section [id]="'day-' + day.day">
+      <section class="card" [id]="'day-' + day.day">
         <h2>
           Day {{ day.day }}
           <small>{{ day.date | date: 'EEE d MMM' }} · {{ day.cost | currency: 'EUR' }}</small>
         </h2>
         @for (stop of day.stops; track stop.id) {
-          <div class="stop">
+          <div class="stop" [attr.data-part]="stop.part">
             <strong>{{ stop.title }}</strong>
             <span>{{ stop.cost | currency: 'EUR' }}</span>
-            <select (change)="moveToDay(stop, $event)" [attr.aria-label]="'Day for ' + stop.title">
+            <select
+              class="control"
+              (change)="moveToDay(stop, $event)"
+              [attr.aria-label]="'Day for ' + stop.title"
+            >
               @for (option of store.days(); track option.day) {
                 <option [value]="option.day" [selected]="option.day === stop.day">
                   Day {{ option.day }}
@@ -25,6 +29,7 @@ import { TripStore } from './trip-store';
               }
             </select>
             <select
+              class="control"
               (change)="moveToPart(stop, $event)"
               [attr.aria-label]="'Part of day for ' + stop.title"
             >
@@ -32,7 +37,14 @@ import { TripStore } from './trip-store';
                 <option [value]="part" [selected]="part === stop.part">{{ part }}</option>
               }
             </select>
-            <button type="button" (click)="store.removeStop(stop.id)">Delete</button>
+            <button
+              type="button"
+              class="btn"
+              [attr.aria-label]="'Delete ' + stop.title"
+              (click)="store.removeStop(stop.id)"
+            >
+              Delete
+            </button>
           </div>
         } @empty {
           <p>Nothing planned yet.</p>
@@ -41,30 +53,69 @@ import { TripStore } from './trip-store';
     }
   `,
   styles: `
+    :host {
+      display: grid;
+      gap: 1rem;
+    }
     section {
-      margin-bottom: 1.5rem;
+      scroll-margin-top: 1rem;
     }
     h2 {
-      margin: 0;
-      font-size: 1.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin: 0 0 0.5rem;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
     }
     small {
+      font-size: 0.85rem;
       font-weight: 400;
-      color: #666;
+      letter-spacing: 0;
+      color: var(--muted-foreground);
     }
     .stop {
+      --part: light-dark(oklch(0.75 0.15 75), oklch(0.83 0.14 80));
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 0.5rem;
-      padding: 0.5rem 0;
-      border-bottom: 1px solid #ddd;
+      padding: 0.6rem 0;
+      border-top: 1px solid var(--border);
+    }
+    .stop[data-part='Afternoon'] {
+      --part: light-dark(oklch(0.65 0.18 40), oklch(0.74 0.15 40));
+    }
+    .stop[data-part='Evening'] {
+      --part: light-dark(oklch(0.5 0.13 275), oklch(0.72 0.12 280));
+    }
+    .stop:last-child {
+      padding-bottom: 0;
+    }
+    .stop::before {
+      content: '';
+      width: 0.6rem;
+      height: 0.6rem;
+      border-radius: 50%;
+      background: var(--part);
     }
     .stop strong {
       flex: 1 1 10rem;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+    .stop span {
+      margin-right: 0.5rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .stop .control {
+      width: auto;
     }
     p {
-      color: #666;
+      margin: 0;
+      color: var(--muted-foreground);
     }
   `,
 })
