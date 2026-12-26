@@ -3,6 +3,7 @@ import { currentDateTool } from "../tools/current-date";
 import { getForecastTool } from "../tools/get-forecast";
 import { showScreenTool } from "../tools/show-screen";
 import { screenRules } from "../a2ui/screen-rules";
+import { Memory } from "@mastra/memory";
 
 export const tripPlanner = new Agent({
   id: "tripPlanner",
@@ -33,4 +34,7 @@ When weather matters, call getForecast. If it returns an error, say so and do no
     getForecast: getForecastTool,
     showScreen: showScreenTool,
   },
+  memory: new Memory({
+    options: { lastMessages: 20 },
+  }),
 });

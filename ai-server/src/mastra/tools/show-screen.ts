@@ -2,6 +2,8 @@ import { createTool } from "@mastra/core/tools";
 import { z } from "zod";
 import { tripFormat } from "../a2ui/trip-catalog";
 
+const EVENTS = ["planAnswers"];
+
 export const showScreenTool = createTool({
   id: "showScreen",
   description:
@@ -22,6 +24,18 @@ export const showScreenTool = createTool({
       const [message] = messages;
       if (messages.length !== 1 || !message || !("createSurface" in message)) {
         return { error: "The program must create exactly one screen." };
+      }
+
+      const events = JSON.stringify(message).matchAll(
+        /"event":\{"name":"([^"]*)"/g,
+      );
+      const unknown = [...events]
+        .map((match) => match[1])
+        .filter((name) => !EVENTS.includes(name));
+      if (unknown.length > 0) {
+        return {
+          error: `Unknown event: ${unknown.join(", ")}. Use only: ${EVENTS.join(", ")}`,
+        };
       }
 
       const surfaceId = `screen-${crypto.randomUUID()}`; // every screen needs its own ID
