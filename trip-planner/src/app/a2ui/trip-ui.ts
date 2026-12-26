@@ -6,6 +6,12 @@ import { ScreenButton } from './screen-button';
 export const tripUI = createGenerativeUI({
   id: 'https://example.com/catalogs/trip-planner', // the same ID as on the server
   extends: [standardUI.omit(['Button'])],
+  functions: {
+    goToDay: {
+      parameters: z.object({ day: z.number().int().min(1) }),
+      description: 'Scrolls the plan to one day.',
+    },
+  },
   components: {
     // CopilotKit calls the click of a button onClick, and A2UI calls it action.
     Button: {

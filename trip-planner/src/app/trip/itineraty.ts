@@ -8,7 +8,7 @@ import { TripStore } from './trip-store';
   imports: [CurrencyPipe, DatePipe],
   template: `
     @for (day of store.days(); track day.day) {
-      <section>
+      <section [id]="'day-' + day.day">
         <h2>
           Day {{ day.day }}
           <small>{{ day.date | date: 'EEE d MMM' }} · {{ day.cost | currency: 'EUR' }}</small>

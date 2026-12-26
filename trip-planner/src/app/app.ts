@@ -6,6 +6,7 @@ import { CopilotChat } from '@copilotkit/angular';
 import { registerTripTools } from './ai/trip-tools';
 import { registerSuggestStops } from './ai/suggest-stops';
 import { registerRearrangeDays } from './ai/rearrange-days';
+import { registerGoToDay } from './a2ui/go-to-day';
 
 @Component({
   selector: 'app-root',
@@ -18,5 +19,6 @@ export class App {
     registerTripTools();
     registerSuggestStops();
     registerRearrangeDays();
+    registerGoToDay();
   }
 }
